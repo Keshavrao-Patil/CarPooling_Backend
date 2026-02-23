@@ -28,9 +28,8 @@ public class User {
 	private String lastName;
 	
 	@Column(name="mobile_no",unique = true)
-	//@Size(max = 10, message = "Moblie No. should be only 10 Digit")
+	@Size(max = 10,min = 10, message = "Moblie No. should be 10 Digit")
 	private long mobileNumber;
-	
 
 	@Column(name = "email_id",nullable = false, unique = true)
 	@NotEmpty(message ="Email should not be Empty")
@@ -38,10 +37,8 @@ public class User {
 	private String email;
 	
 	@Column(name = "password",nullable = false)
-	@Size(min=6, max=10, message = "Password Should be Min 6 characher or Max 10")
+	@Size(min=6, max=15, message = "Password Should be Min 6 characher or Max 10")
 	private String password;
-
-	
 
 
 	public int getId() {
@@ -97,9 +94,4 @@ public class User {
 		return "User [id=" + id + ", firstName=" + firstName + ", lastName=" + lastName + ", mobileNumber="
 				+ mobileNumber + ", email=" + email + ", password=" + password + "]";
 	}
-	
-	
-	
-	
-	
 }

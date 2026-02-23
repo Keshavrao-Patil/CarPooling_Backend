@@ -45,10 +45,8 @@ public class CarController {
 	@PostMapping("/addCars")
 	public String addCar(@RequestBody Car theCar)
 	{
-		CarOwner carOwner = new CarOwner();
-	  carOwner = carOwnerService.getbyId(theCar.getCarOwner().getCarOwnerId());
+		CarOwner carOwner = carOwnerService.getbyId(theCar.getCarOwner().getCarOwnerId());
 	  theCar.setCarOwner(carOwner);
-		return carService.addCar(theCar);
-		
+	  return carService.addCar(theCar);
 	}
 }
